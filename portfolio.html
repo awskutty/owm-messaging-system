@@ -469,7 +469,7 @@
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                     Download Architecture Diagram
                 </a>
-                <a class="btn btn-secondary" href="INSTALLATION_GUIDE.md">View Documentation</a>
+                <button class="btn btn-secondary" onclick="scrollToDocs()">View Documentation</button>
             </div>
         </header>
 
@@ -499,6 +499,7 @@
                 <button class="tab-btn active" onclick="switchTab(this, 'architecture')">System Architecture</button>
                 <button class="tab-btn" onclick="switchTab(this, 'docker')">Dockerfile Blueprint</button>
                 <button class="tab-btn" onclick="switchTab(this, 'migration')">Migration Pipeline</button>
+                <button class="tab-btn" onclick="switchTab(this, 'docs')">Deployment Guide</button>
             </div>
 
             <!-- --- TAB 1: ARCHITECTURE --- -->
@@ -589,6 +590,71 @@
                     </li>
                 </ul>
             </div>
+
+            <!-- --- TAB 4: DEPLOYMENT GUIDE --- -->
+            <div id="tab-docs" class="tab-content">
+                <p class="tab-intro">This comprehensive deployment guide details the sequential commands required to provision, initialize, and verify the OWM cluster in your Kubernetes environment.</p>
+                <div class="tech-tags">
+                    <span class="tag">kubectl</span>
+                    <span class="tag">StatefulSet Rollout</span>
+                    <span class="tag">Cluster Verification</span>
+                </div>
+
+                <h3 style="margin: 1.5rem 0 1rem 0; color: var(--primary); font-family: 'Space Grotesk', sans-serif;">Phase 1: Apply System Configurations</h3>
+                <div class="code-container">
+                    <span class="code-comment"># Create OWM Messaging namespace and load ConfigMaps/Secrets</span><br>
+                    kubectl apply -f k8s/00-namespace.yaml<br>
+                    kubectl apply -f k8s/01-configmap.yaml<br>
+                    kubectl apply -f k8s/02-secret.yaml
+                </div>
+
+                <h3 style="margin: 1.5rem 0 1rem 0; color: var(--primary); font-family: 'Space Grotesk', sans-serif;">Phase 2: Deploy Supporting Databases & Caches</h3>
+                <div class="code-container">
+                    <span class="code-comment"># Start Cassandra metadata DB, MinIO Storage, Hazelcast cache, and OpenSearch indexers</span><br>
+                    kubectl apply -f k8s/04-cassandra.yaml<br>
+                    kubectl apply -f k8s/05-minio.yaml<br>
+                    kubectl apply -f k8s/06-hazelcast.yaml<br>
+                    kubectl apply -f k8s/07-opensearch.yaml<br><br>
+                    <span class="code-comment"># Wait for database cluster pods to become healthy</span><br>
+                    kubectl rollout status statefulset/owm-cassandra -n owm-messaging
+                </div>
+
+                <h3 style="margin: 1.5rem 0 1rem 0; color: var(--primary); font-family: 'Space Grotesk', sans-serif;">Phase 3: Run Database Schema Initialization</h3>
+                <div class="code-container">
+                    <span class="code-comment"># Run CQL initialization Job to bootstrap OWM table schemas</span><br>
+                    kubectl apply -f k8s/03-cassandra-schema-job.yaml<br><br>
+                    <span class="code-comment"># View logs to verify successful execution</span><br>
+                    kubectl logs -n owm-messaging job/owm-cassandra-schema-init -f
+                </div>
+
+                <h3 style="margin: 1.5rem 0 1rem 0; color: var(--primary); font-family: 'Space Grotesk', sans-serif;">Phase 4: Launch Management Core & Registry</h3>
+                <div class="code-container">
+                    <span class="code-comment"># Deploy Service Discovery (Eureka) and Config Server (Confserv)</span><br>
+                    kubectl apply -f k8s/11-registry.yaml<br>
+                    kubectl rollout status statefulset/owm-registry -n owm-messaging<br><br>
+                    kubectl apply -f k8s/10-confserv.yaml<br>
+                    kubectl rollout status deployment/owm-confserv -n owm-messaging
+                </div>
+
+                <h3 style="margin: 1.5rem 0 1rem 0; color: var(--primary); font-family: 'Space Grotesk', sans-serif;">Phase 5: Deploy Services & FEP Protocols</h3>
+                <div class="code-container">
+                    <span class="code-comment"># Launch supporting helpers, message queue, PAB, CAL, and MSS engines</span><br>
+                    kubectl apply -f k8s/12-sur.yaml<br>
+                    kubectl apply -f k8s/13-slqs.yaml<br>
+                    kubectl apply -f k8s/14-cal-pab.yaml<br>
+                    kubectl apply -f k8s/20-mss.yaml<br><br>
+                    <span class="code-comment"># Launch Front-End Processor (FEP) entrypoints</span><br>
+                    kubectl apply -f k8s/30-mta.yaml<br>
+                    kubectl apply -f k8s/40-imap.yaml<br>
+                    kubectl apply -f k8s/50-pop.yaml
+                </div>
+
+                <h3 style="margin: 1.5rem 0 1rem 0; color: var(--primary); font-family: 'Space Grotesk', sans-serif;">Phase 6: Run Cluster Verification</h3>
+                <div class="code-container">
+                    <span class="code-comment"># Ping all OWM cluster nodes to verify cross-connections are fully active</span><br>
+                    kubectl exec -it -n owm-messaging deploy/owm-confserv -- su - imail -c "/opt/imail/bin/imservping"
+                </div>
+            </div>
         </main>
 
         <!-- --- INTERACTIVE FAQ SECTION --- -->
@@ -678,6 +744,14 @@
             });
             // Show target tab content
             document.getElementById('tab-' + tabId).classList.add('active');
+        }
+
+        function scrollToDocs() {
+            const docsBtn = document.querySelector('.tab-menu button[onclick*="docs"]');
+            if (docsBtn) {
+                switchTab(docsBtn, 'docs');
+                document.querySelector('.showcase-container').scrollIntoView({ behavior: 'smooth' });
+            }
         }
     </script>
 </body>
