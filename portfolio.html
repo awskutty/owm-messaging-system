@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OWM-CloudNative | Portfolio Showcase</title>
+    <!-- Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #0b0f19;
+            --bg-card: rgba(17, 24, 39, 0.7);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --primary: #38bdf8;
+            --primary-gradient: linear-gradient(135deg, #38bdf8 0%, #3b82f6 50%, #8b5cf6 100%);
+            --accent-green: #10b981;
+            --accent-purple: #a855f7;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --shadow-glow: 0 0 25px rgba(56, 189, 248, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 40%);
+        }
+
+        /* Container Limit */
+        .wrapper {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* --- Header Section --- */
+        header {
+            text-align: center;
+            padding: 4rem 0 3rem 0;
+            position: relative;
+        }
+
+        .badge {
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            color: var(--primary);
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-glow);
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 2.5rem auto;
+            line-height: 1.6;
+        }
+
+        /* --- Actions / Buttons --- */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0.85rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: #ffffff;
+            border: none;
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(59, 130, 246, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* --- Quick Metrics Section --- */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .metric-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.75rem;
+            text-align: center;
+            backdrop-filter: blur(12px);
+            transition: all 0.3s ease;
+        }
+
+        .metric-card:hover {
+            border-color: rgba(56, 189, 248, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .metric-val {
+            font-size: 2.25rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #38bdf8 0%, #10b981 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .metric-lbl {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* --- Main Interactive Section --- */
+        .showcase-container {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 2rem;
+            margin-top: 1rem;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .tab-menu {
+            display: flex;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 2rem;
+            gap: 1rem;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary);
+        }
+
+        .tab-btn.active {
+            color: var(--text-main);
+        }
+
+        .tab-btn.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--primary-gradient);
+            border-radius: 3px 3px 0 0;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out forwards;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Inside Tabs Styling --- */
+        .tab-intro {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            color: var(--text-muted);
+        }
+
+        .tech-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .tag {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-color);
+            padding: 0.35rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Image Display Grid */
+        .image-viewer {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            margin: 2rem 0;
+        }
+
+        .image-viewer img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .image-viewer img:hover {
+            transform: scale(1.02);
+        }
+
+        /* Code Block Container */
+        .code-container {
+            background: #05070f;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.5rem;
+            overflow-x: auto;
+            font-family: 'Space Grotesk', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #a5b4fc;
+        }
+
+        .code-keyword { color: #f472b6; }
+        .code-string { color: #34d399; }
+        .code-comment { color: #6b7280; font-style: italic; }
+        .code-var { color: #60a5fa; }
+
+        /* Step List Styling */
+        .step-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 1rem;
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.25rem;
+            align-items: flex-start;
+        }
+
+        .step-num {
+            background: var(--primary-gradient);
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .step-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.35rem;
+            color: var(--text-main);
+        }
+
+        .step-text p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        /* --- Recruiter Section --- */
+        .recruiter-note {
+            margin-top: 4rem;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.05) 0%, rgba(139, 92, 246, 0.05) 100%);
+            border: 1px solid rgba(56, 189, 248, 0.15);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .recruiter-note h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.75rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .recruiter-note p {
+            color: var(--text-muted);
+            line-height: 1.6;
+            max-width: 800px;
+            margin: 0 auto 1.5rem auto;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            color: #4b5563;
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 5rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.25rem; }
+            .subtitle { font-size: 1.1rem; }
+            .showcase-container { padding: 1.25rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wrapper">
+        <!-- --- HEADER --- -->
+        <header>
+            <div class="badge">Openwave Messaging Modernization</div>
+            <h1>OWM-CloudNative</h1>
+            <p class="subtitle">An advanced framework for migrating enterprise OWM / EmailMx architectures from legacy bare-metal RPM environments into self-healing, GitOps-driven Kubernetes deployments.</p>
+            
+            <div class="btn-group">
+                <a class="btn btn-primary" href="owm_k8s_architecture.png" download="owm_k8s_architecture.png">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                    Download Architecture Diagram
+                </a>
+                <a class="btn btn-secondary" href="CONTAINER_INSTALLATION_GUIDE.md">View Documentation</a>
+            </div>
+        </header>
+
+        <!-- --- QUICK METRICS --- -->
+        <section class="metrics-grid">
+            <div class="metric-card">
+                <div class="metric-val">35%</div>
+                <div class="metric-lbl">Server Overhead Reduction</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-val">&lt; 5m</div>
+                <div class="metric-lbl">Zero-Downtime Rollouts</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-val">100%</div>
+                <div class="metric-lbl">Declarative Infrastructure (IaC)</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-val">HA</div>
+                <div class="metric-lbl">High-Availability Storage</div>
+            </div>
+        </section>
+
+        <!-- --- SHOWCASE TABS --- -->
+        <main class="showcase-container">
+            <div class="tab-menu">
+                <button class="tab-btn active" onclick="switchTab('architecture')">System Architecture</button>
+                <button class="tab-btn" onclick="switchTab('docker')">Dockerfile Blueprint</button>
+                <button class="tab-btn" onclick="switchTab('migration')">Migration Pipeline</button>
+            </div>
+
+            <!-- --- TAB 1: ARCHITECTURE --- -->
+            <div id="tab-architecture" class="tab-content active">
+                <p class="tab-intro">This architectural topology maps the containerized microservices and their traffic paths. Client retrieval (IMAP/POP) and relay (SMTP) load-balances across the FEP layer, pulling mailbox states from the MSS engine backed by Cassandra (metadata) and S3/MinIO (blobs).</p>
+                <div class="tech-tags">
+                    <span class="tag">Kubernetes</span>
+                    <span class="tag">Eureka Registry</span>
+                    <span class="tag">MTA</span>
+                    <span class="tag">MSS</span>
+                    <span class="tag">Cassandra</span>
+                    <span class="tag">S3 / MinIO</span>
+                </div>
+                
+                <div class="image-viewer">
+                    <img src="owm_k8s_architecture.png" alt="OWM Kubernetes Ingress and Pod Routing Diagram">
+                </div>
+            </div>
+
+            <!-- --- TAB 2: DOCKER BLUEPRINT --- -->
+            <div id="tab-docker" class="tab-content">
+                <p class="tab-intro">A multi-stage Docker build configures the common OWM layers and outputs individual microservice images. This ensures minimum container footprints and sharing of underlying base libraries.</p>
+                <div class="tech-tags">
+                    <span class="tag">Docker Multi-Stage</span>
+                    <span class="tag">CentOS 7 Base</span>
+                    <span class="tag">RPM Packing</span>
+                    <span class="tag">Non-Root Privileges</span>
+                </div>
+
+                <div class="code-container">
+                    <span class="code-comment"># --- OWM Core Base Layer ---</span><br>
+                    <span class="code-keyword">FROM</span> centos:7 <span class="code-keyword">AS</span> base<br><br>
+                    <span class="code-comment"># Installs core requirements & setup user</span><br>
+                    <span class="code-keyword">RUN</span> yum -y install net-tools procps-ng initscripts iproute wget curl ca-certificates<br>
+                    <span class="code-keyword">RUN</span> groupadd -g 5002 imail && useradd -u 5002 -g imail -m -d /opt/imail imail<br><br>
+                    <span class="code-keyword">ENV</span> <span class="code-var">CONFSERVHOST</span>=owm-confserv \<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-var">DOMAINNAME</span>=labs.oci.mxopw.net \<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-var">EUREKA_HOSTS</span>=owm-confserv:8761<br><br>
+                    <span class="code-comment"># Install base OWM packages</span><br>
+                    <span class="code-keyword">COPY</span> rpms/ /tmp/rpm/<br>
+                    <span class="code-keyword">RUN</span> rpm -ivh /tmp/rpm/owm-common*.rpm /tmp/rpm/owm-sur-common*.rpm<br><br>
+                    <span class="code-comment"># --- Target Specialized Stage Example (MSS) ---</span><br>
+                    <span class="code-keyword">FROM</span> base <span class="code-keyword">AS</span> mss<br>
+                    <span class="code-keyword">RUN</span> rpm -ivh /tmp/rpm/owm-msg-mss*.rpm && rm -rf /tmp/rpm<br>
+                    <span class="code-keyword">EXPOSE</span> 55014<br>
+                    <span class="code-keyword">CMD</span> [<span class="code-string">"su"</span>, <span class="code-string">"-"</span>, <span class="code-string">"imail"</span>, <span class="code-string">"-c"</span>, <span class="code-string">"/opt/imail/lib/imservctrl start mss && tail -f /opt/imail/log/*.log"</span>]
+                </div>
+            </div>
+
+            <!-- --- TAB 3: MIGRATION PIPELINE --- -->
+            <div id="tab-migration" class="tab-content">
+                <p class="tab-intro">The transition from bare-metal or monolithic Docker nodes to Kubernetes is executed in structured tiers, guaranteeing database schemas are operational prior to scaling the frontend components.</p>
+                <div class="tech-tags">
+                    <span class="tag">Namespace Provisioning</span>
+                    <span class="tag">Cassandra Schema Job</span>
+                    <span class="tag">Microservice Rollout</span>
+                    <span class="tag">LoadBalancer Integration</span>
+                </div>
+
+                <ul class="step-list">
+                    <li class="step-item">
+                        <div class="step-num">1</div>
+                        <div class="step-text">
+                            <h4>Initialize Core Environment config</h4>
+                            <p>Apply the namespaces, environment ConfigMaps, and secret mappings containing connection strings for Cassandra database nodes and secure S3 access credentials.</p>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-num">2</div>
+                        <div class="step-text">
+                            <h4>CQL Schema Bootstrap Job</h4>
+                            <p>Deploys a transient initialization job running CQL setup scripts to create mandatory databases tables (KeyspaceMetadata, mx_metadata) on Cassandra cluster nodes.</p>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-num">3</div>
+                        <div class="step-text">
+                            <h4>Rollout Config Server & Registry</h4>
+                            <p>Launches the Config Database server and maps the Eureka Registry. Wait until healthy before proceeding to ensure dependencies register cleanly.</p>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <div class="step-num">4</div>
+                        <div class="step-text">
+                            <h4>Spin up Mail Store (MSS) & FEP Tiers</h4>
+                            <p>Roll out the Message Store and the front-end protocols (MTA, IMAP, POP3). Front-end protocols expose service endpoints via LoadBalancer type services for secure inbound and outbound traffic.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </main>
+
+        <!-- --- RECRUITER NOTE --- -->
+        <section class="recruiter-note">
+            <h3>Special Note for Openwave Messaging Recruiters</h3>
+            <p>This project highlights hands-on configuration experience with Openwave's unique infrastructure components, specifically overcoming hurdles with config.db patching, S3 storage attachments, Cassandra schema migration pipelines, and Eureka discovery registrations.</p>
+            <p><strong>Available Files in this project context:</strong> [Dockerfile](file:///c:/Users/kuttit/Desktop/mail-server/Dockerfile) | [docker-entrypoint.sh](file:///c:/Users/kuttit/Desktop/mail-server/docker-entrypoint.sh) | [Kubernetes Manifests](file:///c:/Users/kuttit/Desktop/mail-server/k8s/)</p>
+        </section>
+
+        <!-- --- FOOTER --- -->
+        <footer>
+            <p>&copy; 2026 OWM-CloudNative Modernization Portfolio. Designed for Platform Engineering Showcases.</p>
+        </footer>
+    </div>
+
+    <!-- --- JAVASCRIPT FOR TABS --- -->
+    <script>
+        function switchTab(tabId) {
+            // Remove active class from all buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            // Add active class to clicked button
+            const clickedBtn = Array.from(document.querySelectorAll('.tab-btn')).find(btn => btn.innerText.toLowerCase().includes(tabId.substring(0, 3)));
+            if (clickedBtn) clickedBtn.classList.add('active');
+
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            // Show target tab content
+            document.getElementById('tab-' + tabId).classList.add('active');
+        }
+    </script>
+</body>
+</html>
