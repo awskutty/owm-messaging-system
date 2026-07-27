@@ -349,6 +349,70 @@
             line-height: 1.5;
         }
 
+        /* --- FAQ Accordion Section --- */
+        .faq-section {
+            margin-top: 4rem;
+        }
+
+        .faq-section h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            background: linear-gradient(135deg, #38bdf8 0%, #a855f7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .accordion {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .accordion:hover {
+            border-color: rgba(56, 189, 248, 0.25);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .accordion-header {
+            padding: 1.25rem 1.5rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            user-select: none;
+            color: var(--text-main);
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s ease;
+            color: var(--primary);
+        }
+
+        .accordion.open .accordion-icon {
+            transform: rotate(45deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding: 0 1.5rem;
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+        }
+
+        .accordion.open .accordion-content {
+            padding-bottom: 1.5rem;
+        }
+
         /* --- Recruiter Section --- */
         .recruiter-note {
             margin-top: 4rem;
@@ -405,7 +469,7 @@
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                     Download Architecture Diagram
                 </a>
-                <a class="btn btn-secondary" href="CONTAINER_INSTALLATION_GUIDE.md">View Documentation</a>
+                <a class="btn btn-secondary" href="INSTALLATION_GUIDE.md">View Documentation</a>
             </div>
         </header>
 
@@ -432,9 +496,9 @@
         <!-- --- SHOWCASE TABS --- -->
         <main class="showcase-container">
             <div class="tab-menu">
-                <button class="tab-btn active" onclick="switchTab('architecture')">System Architecture</button>
-                <button class="tab-btn" onclick="switchTab('docker')">Dockerfile Blueprint</button>
-                <button class="tab-btn" onclick="switchTab('migration')">Migration Pipeline</button>
+                <button class="tab-btn active" onclick="switchTab(this, 'architecture')">System Architecture</button>
+                <button class="tab-btn" onclick="switchTab(this, 'docker')">Dockerfile Blueprint</button>
+                <button class="tab-btn" onclick="switchTab(this, 'migration')">Migration Pipeline</button>
             </div>
 
             <!-- --- TAB 1: ARCHITECTURE --- -->
@@ -527,6 +591,51 @@
             </div>
         </main>
 
+        <!-- --- INTERACTIVE FAQ SECTION --- -->
+        <section class="faq-section">
+            <h2>Architectural Solutions & Interview Q&A</h2>
+            
+            <div class="accordion">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Q: How did you handle runtime configurations without static OWM VM hostnames?</span>
+                    <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <p>OWM components rely on a binary config database (<code>config.db</code>) that traditionally maps configurations statically. To modernize this, I developed a custom Docker entrypoint wrapper script. At container boot, it captures dynamic parameters injected by Kubernetes ConfigMaps (e.g. <code>S3_HOST</code>, <code>MTA_QUEUE_MODE</code>) and runs stream edits (<code>sed</code>) on the database mappings before starting the daemons.</p>
+                </div>
+            </div>
+
+            <div class="accordion">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Q: Why use StatefulSets for Cassandra and Eureka Registry instead of Deployments?</span>
+                    <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <p>StatefulSets provide stable network identities (e.g. <code>owm-cassandra-0</code>, <code>owm-registry-0</code>) and sticky persistent storage volume mapping. In clustering services like Eureka and Cassandra, this is critical because nodes must retain their identities and database directories across restarts to maintain gossip protocol consensus and avoid data split-brain scenarios.</p>
+                </div>
+            </div>
+
+            <div class="accordion">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Q: How did you orchestrate startup order to prevent dependency boot-looping?</span>
+                    <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <p>We leverage a transient Kubernetes <code>Job</code> for database schema migration. This job blocks and retries until Cassandra is accessible, then provisions OWM-specific keyspaces. For application components, we map Kubernetes <code>readinessProbes</code> checking Eureka discovery availability, so FEP endpoints (MTA/IMAP/POP) do not route traffic until the core backend engines are fully registered and healthy.</p>
+                </div>
+            </div>
+
+            <div class="accordion">
+                <div class="accordion-header" onclick="toggleAccordion(this)">
+                    <span>Q: How is persistent storage managed for mail bodies and attachments?</span>
+                    <span class="accordion-icon">+</span>
+                </div>
+                <div class="accordion-content">
+                    <p>Mail headers are kept in Cassandra for fast index queries. The actual raw email bodies and attachments (blobs) are stored in object storage. I deployed MinIO as an S3-compatible cluster on Kubernetes, mapped to persistent volume claims (PVC). The Message Store Server (MSS) connects securely to this local S3 storage endpoint to write and retrieve payloads.</p>
+                </div>
+            </div>
+        </section>
+
         <!-- --- RECRUITER NOTE --- -->
         <section class="recruiter-note">
             <h3>Special Note for Openwave Messaging Recruiters</h3>
@@ -542,14 +651,26 @@
 
     <!-- --- JAVASCRIPT FOR TABS --- -->
     <script>
-        function switchTab(tabId) {
+        function toggleAccordion(element) {
+            const accordion = element.parentElement;
+            const content = accordion.querySelector('.accordion-content');
+            
+            accordion.classList.toggle('open');
+            
+            if (accordion.classList.contains('open')) {
+                content.style.maxHeight = content.scrollHeight + "px";
+            } else {
+                content.style.maxHeight = null;
+            }
+        }
+
+        function switchTab(element, tabId) {
             // Remove active class from all buttons
-            document.querySelectorAll('.tab-btn').forEach(btn => {
+            document.querySelectorAll('.tab-menu .tab-btn').forEach(btn => {
                 btn.classList.remove('active');
             });
-            // Add active class to clicked button
-            const clickedBtn = Array.from(document.querySelectorAll('.tab-btn')).find(btn => btn.innerText.toLowerCase().includes(tabId.substring(0, 3)));
-            if (clickedBtn) clickedBtn.classList.add('active');
+            // Add active class to the clicked button
+            element.classList.add('active');
 
             // Hide all tab contents
             document.querySelectorAll('.tab-content').forEach(content => {
