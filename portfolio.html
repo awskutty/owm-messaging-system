@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OWM-CloudNative | Portfolio Showcase</title>
+    <title>OWM Modernization Proposal | Portfolio</title>
     <!-- Modern Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,7 +11,7 @@
     <style>
         :root {
             --bg-base: #0b0f19;
-            --bg-card: rgba(17, 24, 39, 0.7);
+            --bg-card: rgba(17, 24, 39, 0.75);
             --border-color: rgba(255, 255, 255, 0.08);
             --primary: #38bdf8;
             --primary-gradient: linear-gradient(135deg, #38bdf8 0%, #3b82f6 50%, #8b5cf6 100%);
@@ -19,7 +19,7 @@
             --accent-purple: #a855f7;
             --text-main: #f3f4f6;
             --text-muted: #9ca3af;
-            --shadow-glow: 0 0 25px rgba(56, 189, 248, 0.15);
+            --shadow-glow: 0 0 30px rgba(56, 189, 248, 0.15);
         }
 
         * {
@@ -40,7 +40,6 @@
                 radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 40%);
         }
 
-        /* Container Limit */
         .wrapper {
             max-width: 1200px;
             margin: 0 auto;
@@ -71,10 +70,10 @@
 
         h1 {
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 3.5rem;
+            font-size: 3rem;
             font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 1rem;
+            line-height: 1.2;
+            margin-bottom: 1.25rem;
             background: var(--primary-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -84,7 +83,7 @@
         .subtitle {
             font-size: 1.25rem;
             color: var(--text-muted);
-            max-width: 700px;
+            max-width: 800px;
             margin: 0 auto 2.5rem auto;
             line-height: 1.6;
         }
@@ -460,36 +459,36 @@
     <div class="wrapper">
         <!-- --- HEADER --- -->
         <header>
-            <div class="badge">Openwave Messaging Modernization</div>
-            <h1>OWM-CloudNative</h1>
-            <p class="subtitle">An advanced framework for migrating enterprise OWM / EmailMx architectures from legacy bare-metal RPM environments into self-healing, GitOps-driven Kubernetes deployments.</p>
+            <div class="badge">Modernization Proposal</div>
+            <h1>Openwave Messaging (OWM) Service Mesh & Kubernetes Architecture</h1>
+            <p class="subtitle">A proposed engineering showcase demonstrating the migration of legacy, bare-metal Openwave Messaging installations into a highly available, service-mesh orchestrated Kubernetes environment utilizing Application Load Balancers, API Gateways, and Istio.</p>
             
             <div class="btn-group">
                 <a class="btn btn-primary" href="owm_k8s_architecture.png" download="owm_k8s_architecture.png">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                     Download Architecture Diagram
                 </a>
-                <button class="btn btn-secondary" onclick="scrollToDocs()">View Documentation</button>
+                <button class="btn btn-secondary" onclick="scrollToDocs()">View Proposed Roadmap</button>
             </div>
         </header>
 
         <!-- --- QUICK METRICS --- -->
         <section class="metrics-grid">
             <div class="metric-card">
-                <div class="metric-val">35%</div>
-                <div class="metric-lbl">Server Overhead Reduction</div>
-            </div>
-            <div class="metric-card">
-                <div class="metric-val">&lt; 5m</div>
-                <div class="metric-lbl">Zero-Downtime Rollouts</div>
-            </div>
-            <div class="metric-card">
                 <div class="metric-val">100%</div>
-                <div class="metric-lbl">Declarative Infrastructure (IaC)</div>
+                <div class="metric-lbl">mTLS Encrypted Traffic</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-val">Istio</div>
+                <div class="metric-lbl">Service Mesh Integration</div>
+            </div>
+            <div class="metric-card">
+                <div class="metric-val">ALB</div>
+                <div class="metric-lbl">Ingress Layer Routing</div>
             </div>
             <div class="metric-card">
                 <div class="metric-val">HA</div>
-                <div class="metric-lbl">High-Availability Storage</div>
+                <div class="metric-lbl">Self-Healing Storage Slices</div>
             </div>
         </section>
 
@@ -497,19 +496,19 @@
         <main class="showcase-container">
             <div class="tab-menu">
                 <button class="tab-btn active" onclick="switchTab(this, 'architecture')">System Architecture</button>
-                <button class="tab-btn" onclick="switchTab(this, 'docker')">Dockerfile Blueprint</button>
+                <button class="tab-btn" onclick="switchTab(this, 'mesh')">Istio Service Mesh Config</button>
                 <button class="tab-btn" onclick="switchTab(this, 'migration')">Migration Pipeline</button>
-                <button class="tab-btn" onclick="switchTab(this, 'docs')">Deployment Guide</button>
+                <button class="tab-btn" onclick="switchTab(this, 'docs')">Deployment Roadmap</button>
             </div>
 
             <!-- --- TAB 1: ARCHITECTURE --- -->
             <div id="tab-architecture" class="tab-content active">
-                <p class="tab-intro">This architectural topology maps the containerized microservices and their traffic paths. Client retrieval (IMAP/POP) and relay (SMTP) load-balances across the FEP layer, pulling mailbox states from the MSS engine backed by Cassandra (metadata) and S3/MinIO (blobs).</p>
+                <p class="tab-intro">This architectural topology details the ingress and service routing pathways. Public traffic is received by the Application Load Balancer (ALB), mapped to the Istio Ingress API Gateway, and routed to FEP (Front-End Processor) pods within the Istio Sidecar Service Mesh, securing database queries and cache relays via mutual TLS (mTLS).</p>
                 <div class="tech-tags">
-                    <span class="tag">Kubernetes</span>
-                    <span class="tag">Eureka Registry</span>
-                    <span class="tag">MTA</span>
-                    <span class="tag">MSS</span>
+                    <span class="tag">Application Load Balancer</span>
+                    <span class="tag">API Gateway</span>
+                    <span class="tag">Istio Service Mesh</span>
+                    <span class="tag">mTLS</span>
                     <span class="tag">Cassandra</span>
                     <span class="tag">S3 / MinIO</span>
                 </div>
@@ -519,91 +518,99 @@
                 </div>
             </div>
 
-            <!-- --- TAB 2: DOCKER BLUEPRINT --- -->
-            <div id="tab-docker" class="tab-content">
-                <p class="tab-intro">A multi-stage Docker build configures the common OWM layers and outputs individual microservice images. This ensures minimum container footprints and sharing of underlying base libraries.</p>
+            <!-- --- TAB 2: SERVICE MESH CONFIG --- -->
+            <div id="tab-mesh" class="tab-content">
+                <p class="tab-intro">Istio VirtualServices and Gateways route standard protocol connections (SMTP on 25, IMAP on 143/993, POP3 on 110/995) to Front-End Processors, while enforcing mutual TLS (mTLS) for backend databases and registry communications.</p>
                 <div class="tech-tags">
-                    <span class="tag">Docker Multi-Stage</span>
-                    <span class="tag">CentOS 7 Base</span>
-                    <span class="tag">RPM Packing</span>
-                    <span class="tag">Non-Root Privileges</span>
+                    <span class="tag">VirtualService</span>
+                    <span class="tag">Istio Gateway</span>
+                    <span class="tag">mTLS STRICT</span>
+                    <span class="tag">PeerAuthentication</span>
                 </div>
 
                 <div class="code-container">
-                    <span class="code-comment"># --- OWM Core Base Layer ---</span><br>
-                    <span class="code-keyword">FROM</span> centos:7 <span class="code-keyword">AS</span> base<br><br>
-                    <span class="code-comment"># Installs core requirements & setup user</span><br>
-                    <span class="code-keyword">RUN</span> yum -y install net-tools procps-ng initscripts iproute wget curl ca-certificates<br>
-                    <span class="code-keyword">RUN</span> groupadd -g 5002 imail && useradd -u 5002 -g imail -m -d /opt/imail imail<br><br>
-                    <span class="code-keyword">ENV</span> <span class="code-var">CONFSERVHOST</span>=owm-confserv \<br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-var">DOMAINNAME</span>=labs.oci.mxopw.net \<br>
-                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-var">EUREKA_HOSTS</span>=owm-confserv:8761<br><br>
-                    <span class="code-comment"># Install base OWM packages</span><br>
-                    <span class="code-keyword">COPY</span> rpms/ /tmp/rpm/<br>
-                    <span class="code-keyword">RUN</span> rpm -ivh /tmp/rpm/owm-common*.rpm /tmp/rpm/owm-sur-common*.rpm<br><br>
-                    <span class="code-comment"># --- Target Specialized Stage Example (MSS) ---</span><br>
-                    <span class="code-keyword">FROM</span> base <span class="code-keyword">AS</span> mss<br>
-                    <span class="code-keyword">RUN</span> rpm -ivh /tmp/rpm/owm-msg-mss*.rpm && rm -rf /tmp/rpm<br>
-                    <span class="code-keyword">EXPOSE</span> 55014<br>
-                    <span class="code-keyword">CMD</span> [<span class="code-string">"su"</span>, <span class="code-string">"-"</span>, <span class="code-string">"imail"</span>, <span class="code-string">"-c"</span>, <span class="code-string">"/opt/imail/lib/imservctrl start mss && tail -f /opt/imail/log/*.log"</span>]
+                    <span class="code-comment"># --- Enforce Strict mTLS Across OWM Namespace ---</span><br>
+                    <span class="code-keyword">apiVersion</span>: security.istio.io/v1beta1<br>
+                    <span class="code-keyword">kind</span>: PeerAuthentication<br>
+                    <span class="code-keyword">metadata</span>:<br>
+                    &nbsp;&nbsp;<span class="code-keyword">name</span>: default<br>
+                    &nbsp;&nbsp;<span class="code-keyword">namespace</span>: owm-messaging<br>
+                    <span class="code-keyword">spec</span>:<br>
+                    &nbsp;&nbsp;<span class="code-keyword">mtls</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">mode</span>: STRICT<br><br>
+                    <span class="code-comment"># --- OWM Ingress Gateway Mapping ---</span><br>
+                    <span class="code-keyword">apiVersion</span>: networking.istio.io/v1alpha3<br>
+                    <span class="code-keyword">kind</span>: Gateway<br>
+                    <span class="code-keyword">metadata</span>:<br>
+                    &nbsp;&nbsp;<span class="code-keyword">name</span>: owm-gateway<br>
+                    &nbsp;&nbsp;<span class="code-keyword">namespace</span>: owm-messaging<br>
+                    <span class="code-keyword">spec</span>:<br>
+                    &nbsp;&nbsp;<span class="code-keyword">selector</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">istio</span>: ingressgateway<br>
+                    &nbsp;&nbsp;<span class="code-keyword">servers</span>:<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;- <span class="code-keyword">port</span>: { <span class="code-keyword">number</span>: 993, <span class="code-keyword">name</span>: imaps, <span class="code-keyword">protocol</span>: TLS }<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">hosts</span>: [ <span class="code-string">"mail.labs.oci.openwave.ai"</span> ]<br>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="code-keyword">tls</span>: { <span class="code-keyword">mode</span>: SIMPLE, <span class="code-keyword">credentialName</span>: owm-tls-certs }
                 </div>
             </div>
 
             <!-- --- TAB 3: MIGRATION PIPELINE --- -->
             <div id="tab-migration" class="tab-content">
-                <p class="tab-intro">The transition from bare-metal or monolithic Docker nodes to Kubernetes is executed in structured tiers, guaranteeing database schemas are operational prior to scaling the frontend components.</p>
+                <p class="tab-intro">The migration strategy transitions OWM nodes into Kubernetes in structured tiers, guaranteeing database schemas are verified before spinning up protocol services.</p>
                 <div class="tech-tags">
                     <span class="tag">Namespace Provisioning</span>
                     <span class="tag">Cassandra Schema Job</span>
                     <span class="tag">Microservice Rollout</span>
-                    <span class="tag">LoadBalancer Integration</span>
+                    <span class="tag">Service Mesh Injection</span>
                 </div>
 
                 <ul class="step-list">
                     <li class="step-item">
                         <div class="step-num">1</div>
                         <div class="step-text">
-                            <h4>Initialize Core Environment config</h4>
-                            <p>Apply the namespaces, environment ConfigMaps, and secret mappings containing connection strings for Cassandra database nodes and secure S3 access credentials.</p>
+                            <h4>Initialize Core Environment Config</h4>
+                            <p>Apply namespaces, ConfigMaps, and secrets. Inject Istio sidecars using namespace labeling (<code>istio-injection=enabled</code>).</p>
                         </div>
                     </li>
                     <li class="step-item">
                         <div class="step-num">2</div>
                         <div class="step-text">
                             <h4>CQL Schema Bootstrap Job</h4>
-                            <p>Deploys a transient initialization job running CQL setup scripts to create mandatory databases tables (KeyspaceMetadata, mx_metadata) on Cassandra cluster nodes.</p>
+                            <p>Deploys a transient initialization job running CQL setup scripts to bootstrap database keyspaces on Cassandra cluster nodes.</p>
                         </div>
                     </li>
                     <li class="step-item">
                         <div class="step-num">3</div>
                         <div class="step-text">
                             <h4>Rollout Config Server & Registry</h4>
-                            <p>Launches the Config Database server and maps the Eureka Registry. Wait until healthy before proceeding to ensure dependencies register cleanly.</p>
+                            <p>Launches the Config Database server and maps the Eureka Registry. The pods register inside the service mesh with stable network routes.</p>
                         </div>
                     </li>
                     <li class="step-item">
                         <div class="step-num">4</div>
                         <div class="step-text">
                             <h4>Spin up Mail Store (MSS) & FEP Tiers</h4>
-                            <p>Roll out the Message Store and the front-end protocols (MTA, IMAP, POP3). Front-end protocols expose service endpoints via LoadBalancer type services for secure inbound and outbound traffic.</p>
+                            <p>Roll out the Message Store (MSS) and front-end protocols (MTA, IMAP, POP3), mapping ingress routes via the ALB and Istio API Gateway.</p>
                         </div>
                     </li>
                 </ul>
             </div>
 
-            <!-- --- TAB 4: DEPLOYMENT GUIDE --- -->
+            <!-- --- TAB 4: DEPLOYMENT ROADMAP --- -->
             <div id="tab-docs" class="tab-content">
-                <p class="tab-intro">This comprehensive deployment guide details the sequential commands required to provision, initialize, and verify the OWM cluster in your Kubernetes environment.</p>
+                <p class="tab-intro">This proposed deployment guide details the sequential commands required to provision, initialize, and verify the OWM cluster in your Kubernetes environment with Istio sidecars injected.</p>
                 <div class="tech-tags">
                     <span class="tag">kubectl</span>
                     <span class="tag">StatefulSet Rollout</span>
                     <span class="tag">Cluster Verification</span>
                 </div>
 
-                <h3 style="margin: 1.5rem 0 1rem 0; color: var(--primary); font-family: 'Space Grotesk', sans-serif;">Phase 1: Apply System Configurations</h3>
+                <h3 style="margin: 1.5rem 0 1rem 0; color: var(--primary); font-family: 'Space Grotesk', sans-serif;">Phase 1: Configure Namespace & Service Mesh</h3>
                 <div class="code-container">
-                    <span class="code-comment"># Create OWM Messaging namespace and load ConfigMaps/Secrets</span><br>
+                    <span class="code-comment"># Create OWM namespace and enable Istio sidecar injection</span><br>
                     kubectl apply -f k8s/00-namespace.yaml<br>
+                    kubectl label namespace owm-messaging istio-injection=enabled --overwrite<br><br>
+                    <span class="code-comment"># Load ConfigMaps & Secrets</span><br>
                     kubectl apply -f k8s/01-configmap.yaml<br>
                     kubectl apply -f k8s/02-secret.yaml
                 </div>
@@ -627,7 +634,7 @@
                     kubectl logs -n owm-messaging job/owm-cassandra-schema-init -f
                 </div>
 
-                <h3 style="margin: 1.5rem 0 1rem 0; color: var(--primary); font-family: 'Space Grotesk', sans-serif;">Phase 4: Launch Management Core & Registry</h3>
+                <h3 style="margin: 1.5rem 0 1rem 0; color: var(--primary); font-family: 'Space Grotesk', sans-serif;">Phase 4: Launch Service Registry & Gateway</h3>
                 <div class="code-container">
                     <span class="code-comment"># Deploy Service Discovery (Eureka) and Config Server (Confserv)</span><br>
                     kubectl apply -f k8s/11-registry.yaml<br>
@@ -663,55 +670,55 @@
             
             <div class="accordion">
                 <div class="accordion-header" onclick="toggleAccordion(this)">
-                    <span>Q: How did you handle runtime configurations without static OWM VM hostnames?</span>
+                    <span>Q: How does Istio Service Mesh improve OWM's security footprint?</span>
                     <span class="accordion-icon">+</span>
                 </div>
                 <div class="accordion-content">
-                    <p>OWM components rely on a binary config database (<code>config.db</code>) that traditionally maps configurations statically. To modernize this, I developed a custom Docker entrypoint wrapper script. At container boot, it captures dynamic parameters injected by Kubernetes ConfigMaps (e.g. <code>S3_HOST</code>, <code>MTA_QUEUE_MODE</code>) and runs stream edits (<code>sed</code>) on the database mappings before starting the daemons.</p>
+                    <p>In traditional deployments, OWM services communicate in cleartext. By injecting Istio sidecars (Envoy proxies), we enforce <strong>STRICT mutual TLS (mTLS)</strong> between FEP, MSS, Registry, and internal components without changing the application code. This secures all internal transactions, configurations, and database queries from packet sniffing within the cluster.</p>
                 </div>
             </div>
 
             <div class="accordion">
                 <div class="accordion-header" onclick="toggleAccordion(this)">
-                    <span>Q: Why use StatefulSets for Cassandra and Eureka Registry instead of Deployments?</span>
+                    <span>Q: How are Application Load Balancers and API Gateways used in this design?</span>
                     <span class="accordion-icon">+</span>
                 </div>
                 <div class="accordion-content">
-                    <p>StatefulSets provide stable network identities (e.g. <code>owm-cassandra-0</code>, <code>owm-registry-0</code>) and sticky persistent storage volume mapping. In clustering services like Eureka and Cassandra, this is critical because nodes must retain their identities and database directories across restarts to maintain gossip protocol consensus and avoid data split-brain scenarios.</p>
+                    <p>The Application Load Balancer (ALB) terminates public SSL/TLS connections at the edge and routes incoming mail protocols to the Istio Ingress Gateway. The Istio Ingress Gateway acts as our API Gateway, handling advanced traffic policies, certificate mappings, and rate-limiting before distributing requests to the specific FEP pods (MTA, IMAP, POP3) running in the mesh.</p>
                 </div>
             </div>
 
             <div class="accordion">
                 <div class="accordion-header" onclick="toggleAccordion(this)">
-                    <span>Q: How did you orchestrate startup order to prevent dependency boot-looping?</span>
+                    <span>Q: How is the state database (Cassandra) secured and managed inside the mesh?</span>
                     <span class="accordion-icon">+</span>
                 </div>
                 <div class="accordion-content">
-                    <p>We leverage a transient Kubernetes <code>Job</code> for database schema migration. This job blocks and retries until Cassandra is accessible, then provisions OWM-specific keyspaces. For application components, we map Kubernetes <code>readinessProbes</code> checking Eureka discovery availability, so FEP endpoints (MTA/IMAP/POP) do not route traffic until the core backend engines are fully registered and healthy.</p>
+                    <p>Cassandra is deployed as a StatefulSet to guarantee stable networking identifiers and persistent disk mappings. To secure it, we configure Istio <code>DestinationRules</code> to mandate mTLS, and Cassandra clusters utilize local SSD volume mounts for extremely fast CQL reads/writes. Schema initialization is handled via a transient pre-install Kubernetes Job.</p>
                 </div>
             </div>
 
             <div class="accordion">
                 <div class="accordion-header" onclick="toggleAccordion(this)">
-                    <span>Q: How is persistent storage managed for mail bodies and attachments?</span>
+                    <span>Q: What are the advantages of this proposed architecture over bare-metal VM setups?</span>
                     <span class="accordion-icon">+</span>
                 </div>
                 <div class="accordion-content">
-                    <p>Mail headers are kept in Cassandra for fast index queries. The actual raw email bodies and attachments (blobs) are stored in object storage. I deployed MinIO as an S3-compatible cluster on Kubernetes, mapped to persistent volume claims (PVC). The Message Store Server (MSS) connects securely to this local S3 storage endpoint to write and retrieve payloads.</p>
+                    <p>This architecture introduces: 1) **Auto-scaling** - FEP protocol pods can auto-scale (HPA) based on CPU/traffic spikes during peak hours; 2) **Self-healing** - crashed pods are instantly re-provisioned; 3) **Observability** - Istio sidecars telemetry provides real-time transaction tracking, error tracing, and performance mapping via Prometheus and Grafana dashboards.</p>
                 </div>
             </div>
         </section>
 
         <!-- --- RECRUITER NOTE --- -->
         <section class="recruiter-note">
-            <h3>Special Note for Openwave Messaging Recruiters</h3>
-            <p>This project highlights hands-on configuration experience with Openwave's unique infrastructure components, specifically overcoming hurdles with config.db patching, S3 storage attachments, Cassandra schema migration pipelines, and Eureka discovery registrations.</p>
-            <p><strong>Available Files in this project context:</strong> [Dockerfile](file:///c:/Users/kuttit/Desktop/mail-server/Dockerfile) | [docker-entrypoint.sh](file:///c:/Users/kuttit/Desktop/mail-server/docker-entrypoint.sh) | [Kubernetes Manifests](file:///c:/Users/kuttit/Desktop/mail-server/k8s/)</p>
+            <h3>Architectural Proposal Showcase</h3>
+            <p>This page serves as a proposed modernization blueprint demonstrating advanced capabilities in migrating legacy systems to cloud-native platforms using Istio Service Mesh, API Gateways, and high-availability database state management.</p>
+            <p><strong>Proposed Code blueprints:</strong> [Dockerfile](file:///c:/Users/kuttit/Desktop/mail-server/Dockerfile) | [docker-entrypoint.sh](file:///c:/Users/kuttit/Desktop/mail-server/docker-entrypoint.sh) | [Kubernetes Manifests](file:///c:/Users/kuttit/Desktop/mail-server/k8s/)</p>
         </section>
 
         <!-- --- FOOTER --- -->
         <footer>
-            <p>&copy; 2026 OWM-CloudNative Modernization Portfolio. Designed for Platform Engineering Showcases.</p>
+            <p>&copy; 2026 OWM Modernization Architectural Proposal. Designed for Platform Engineering Showcases.</p>
         </footer>
     </div>
 
